@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Beauty Salon POS — 美业沙龙三端智联收银与云端运营系统 | pos-salon.com</title>
+  <meta name="description"
+    content="Beauty Salon POS (pos-salon.com) 专为美甲、美睫、美发与 SPA 沙龙打造。融合商家门店端、员工技师端与 PC 电脑收银端，支持苹果 iCloud 云端同步、断网离线收银保护、双轨现金立减定价与智能刷卡直连。" />
+  <meta name="keywords" content="Beauty Salon POS, pos-salon.com, 美甲店收银系统, 沙龙POS, iPad收银, iCloud同步, 双轨定价, 技师提成" />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo-b.svg" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body>
+
+  <!-- Liquid Glass Optical Clarity SVG Filter Engine (Auto-degrades to Frosted Glass in non-Chromium browsers) -->
+  <svg class="lg-svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="lg-refract-bar" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.6" edgeMode="duplicate" result="softBg" />
+        <feColorMatrix in="softBg" type="saturate" values="1.45" />
+      </filter>
+      <filter id="lg-refract-pill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" edgeMode="duplicate" result="softBg" />
+        <feColorMatrix in="softBg" type="saturate" values="1.42" />
+      </filter>
+      <filter id="lg-refract-card" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="4.2" edgeMode="duplicate" result="softBg" />
+        <feColorMatrix in="softBg" type="saturate" values="1.36" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top Reading Progress Bar -->
+  <div class="scroll-progress-bar" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Floating Glassmorphic Pill Navbar -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell" aria-label="Main Navigation">
+      <a class="brand-link" href="#overview">
+        <img src="./assets/images/logo-b.svg" alt="Beauty Salon POS Logo B" class="brand-icon" width="34" height="34" />
+        <span class="brand-meta">
+          <span class="brand-name">Beauty Salon POS</span>
+          <span class="brand-domain" data-i18n="brand_sub">pos-salon.com · 美业智联</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="desktopNavLinks">
+        <li class="nav-liquid-lens" id="navLiquidLens" aria-hidden="true"></li>
+        <li><a href="#highlights" data-i18n="nav_highlights">核心亮点</a></li>
+        <li><a href="#themes" data-i18n="nav_themes">门店美学</a></li>
+        <li><a href="#terminals" data-i18n="nav_terminals">三端实景</a></li>
+        <li><a href="#booking" data-i18n="nav_booking">在线预约</a></li>
+        <li><a href="#security" data-i18n="nav_security">云端安全</a></li>
+        <li><a href="#features" data-i18n="nav_features">全能矩阵</a></li>
+        <li><a href="#hardware" data-i18n="nav_hardware">硬件生态</a></li>
+        <li><a href="#compare" data-i18n="nav_compare">效率对比</a></li>
+        <li><a href="#faq" data-i18n="nav_faq">常见问题</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch Language">EN / 中</button>
+        <a href="https://www.pos-salon.com/login" target="_blank" rel="noopener"
+          class="btn btn-sm btn-ghost nav-desktop-only" data-i18n="nav_login">收银台登录</a>
+        <a href="#contact" class="btn btn-sm btn-primary nav-desktop-only" data-i18n="nav_demo">预约演示</a>
+        <button type="button" class="menu-trigger" id="mobileMenuOpen" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Full-Screen Mobile H5 Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <a class="brand-link" href="#overview">
+        <img src="./assets/images/logo-b.svg" alt="B" class="brand-icon" width="32" height="32" />
+        <span class="brand-name">Beauty Salon POS</span>
+      </a>
+      <button type="button" class="circle-arrow-btn" id="mobileMenuClose" aria-label="关闭菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <ul class="mobile-drawer-links">
+      <li><a href="#overview"><span data-i18n="nav_overview">总览</span><span class="link-idx">01</span></a></li>
+      <li><a href="#highlights"><span data-i18n="nav_highlights">核心亮点</span><span class="link-idx">02</span></a></li>
+      <li><a href="#themes"><span data-i18n="nav_themes">门店美学</span><span class="link-idx">03</span></a></li>
+      <li><a href="#terminals"><span data-i18n="nav_terminals">三端实景</span><span class="link-idx">04</span></a></li>
+      <li><a href="#booking"><span data-i18n="nav_booking">在线预约</span><span class="link-idx">05</span></a></li>
+      <li><a href="#security"><span data-i18n="nav_security">云端安全</span><span class="link-idx">06</span></a></li>
+      <li><a href="#features"><span data-i18n="nav_features">全能矩阵</span><span class="link-idx">07</span></a></li>
+      <li><a href="#hardware"><span data-i18n="nav_hardware">硬件生态</span><span class="link-idx">08</span></a></li>
+      <li><a href="#compare"><span data-i18n="nav_compare">效率对比</span><span class="link-idx">09</span></a></li>
+      <li><a href="#faq"><span data-i18n="nav_faq">常见问题</span><span class="link-idx">10</span></a></li>
+    </ul>
+
+    <div class="mobile-drawer-foot">
+      <a href="https://www.pos-salon.com/login" target="_blank" rel="noopener" class="btn btn-ghost"
+        data-i18n="nav_login">收银台登录</a>
+      <a href="#contact" class="btn btn-accent" data-i18n="nav_demo">预约演示</a>
+    </div>
+  </div>
+
+  <!-- Right Floating Relative Anchor Rail (Desktop) -->
+  <aside class="anchor-rail" aria-label="Section Quick Jump">
+    <a href="#overview" class="anchor-dot active" data-label="总览" data-i18n-label="nav_overview"></a>
+    <a href="#highlights" class="anchor-dot" data-label="核心亮点" data-i18n-label="nav_highlights"></a>
+    <a href="#themes" class="anchor-dot" data-label="门店美学" data-i18n-label="nav_themes"></a>
+    <a href="#terminals" class="anchor-dot" data-label="三端实景" data-i18n-label="nav_terminals"></a>
+    <a href="#booking" class="anchor-dot" data-label="在线预约" data-i18n-label="nav_booking"></a>
+    <a href="#security" class="anchor-dot" data-label="云端安全" data-i18n-label="nav_security"></a>
+    <a href="#features" class="anchor-dot" data-label="全能矩阵" data-i18n-label="nav_features"></a>
+    <a href="#hardware" class="anchor-dot" data-label="硬件生态" data-i18n-label="nav_hardware"></a>
+    <a href="#compare" class="anchor-dot" data-label="效率对比" data-i18n-label="nav_compare"></a>
+    <a href="#faq" class="anchor-dot" data-label="常见问题" data-i18n-label="nav_faq"></a>
+    <a href="#contact" class="anchor-dot" data-label="立即体验" data-i18n-label="nav_contact"></a>
+  </aside>
+
+  <main>
+
+    <!-- ======================================================================
+         SECTION 1: HERO (#overview) — Pinned Scroll-Unfold Stage
+         ====================================================================== -->
+    <section id="overview" class="hero-section">
+      <div class="hero-sticky-stage">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-aurora" id="heroAurora" aria-hidden="true"></div>
+
+        <!-- Subtle Architectural Orbital Blueprint Rings (Rotates gently with scroll) -->
+        <svg class="hero-orbital-rings" id="heroOrbitalRings" viewBox="0 0 1440 900"
+          preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="720" cy="480" r="290" fill="none" stroke="rgba(111,94,196,0.11)" stroke-width="1"
+            stroke-dasharray="5 7" />
+          <circle cx="720" cy="480" r="440" fill="none" stroke="rgba(111,94,196,0.08)" stroke-width="1"
+            stroke-dasharray="3 9" />
+          <circle cx="720" cy="480" r="590" fill="none" stroke="rgba(111,94,196,0.05)" stroke-width="1" />
+        </svg>
+
+        <!-- Layer A: Editorial Headline & Wireframe Box (Fades & parts cleanly as you scroll) -->
+        <div class="hero-copy-layer" id="heroCopyLayer">
+          <div class="wireframe-title-box" id="heroWireframe">
+            <span class="wf-tag">POS-SALON.COM</span>
+            <span class="wf-node wf-tl" aria-hidden="true"></span>
+            <span class="wf-node wf-tr" aria-hidden="true"></span>
+            <span class="wf-node wf-bl" aria-hidden="true"></span>
+            <span class="wf-node wf-br" aria-hidden="true"></span>
+            <h1 class="hero-title" data-i18n-html="hero_title">
+              美业收银，从此<span class="hero-title-gradient">稳如磐石</span>。<br />
+              <span class="serif-accent"
+                style="font-size: 0.68em; font-weight: 400; letter-spacing: -0.01em; color: var(--ink-secondary);">One
+                Cloud. Three Terminals. Zero Friction.</span>
+            </h1>
+          </div>
+
+          <p class="hero-sub" data-i18n="hero_sub">
+            为现代美甲、美睫、美发与 SPA 沙龙量身打造的新一代智能经营中枢。融合 iPad / iPhone 商家门店端、员工技师端与 PC 电脑收银台，让每一笔收银、每一单协作、每一次对账都安全而从容。
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-accent">
+              <span data-i18n="hero_cta_demo">预约 1 对 1 实景演示</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#terminals" class="btn btn-ghost" data-i18n="hero_cta_explore">查看三端真实界面</a>
+            <button type="button" class="btn btn-ghost" id="openDownloadModal">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span data-i18n="hero_cta_download">获取三端客户端</span>
+            </button>
+          </div>
+
+          <div class="hero-trust-strip">
+            <span class="hero-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span data-i18n="trust_1">苹果 iCloud 跨设备云同步</span>
+            </span>
+            <span class="hero-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <span data-i18n="trust_2">断网离线收银保护 · 0 丢单</span>
+            </span>
+            <span class="hero-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+              <span data-i18n="trust_3">双轨现金立减 &amp; PAX 刷卡直连</span>
+            </span>
+            <span class="hero-trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span data-i18n="trust_4">全界面中英双语自由切换</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Layer B: Unfolded Stage Heading (Appears cleanly when devices bloom open) -->
+        <div class="hero-unfolded-banner" id="heroUnfoldedBanner">
+          <h2 data-i18n="hero_unfold_h">三端毫秒智联 · 展开美业经营新维度</h2>
+          <p data-i18n="hero_unfold_p">商家掌店 · 技师开单 · 吧台四栏收银 · 四重云端能力实时协同</p>
+        </div>
+
+        <!-- Layer C: Radial Unfolding 3-Device + 4-Satellite Universe -->
+        <div class="hero-universe">
+          <div class="hero-universe-canvas" id="heroUniverseCanvas">
+            <!-- Dynamic SVG Blueprint Leader Lines (Draw forward on scroll down, retract on scroll up) -->
+            <svg class="hero-leader-svg" viewBox="0 0 1160 540" preserveAspectRatio="none" aria-hidden="true">
+              <path class="leader-path" data-hero-line d="M 300 250 L 235 250 L 210 265" />
+              <path class="leader-path" data-hero-line d="M 860 250 L 925 250 L 950 265" />
+              <path class="leader-path" data-hero-line d="M 355 125 L 285 65 L 220 45" />
+              <path class="leader-path" data-hero-line d="M 805 125 L 875 65 L 940 45" />
+              <path class="leader-path" data-hero-line d="M 355 415 L 285 475 L 220 495" />
+              <path class="leader-path" data-hero-line d="M 805 415 L 875 475 L 940 495" />
+              <circle class="leader-dot" data-hero-dot cx="300" cy="250" r="4" />
+              <circle class="leader-dot" data-hero-dot cx="860" cy="250" r="4" />
+              <circle class="leader-dot" data-hero-dot cx="355" cy="125" r="4" />
+              <circle class="leader-dot" data-hero-dot cx="805" cy="125" r="4" />
+              <circle class="leader-dot" data-hero-dot cx="355" cy="415" r="4" />
+              <circle class="leader-dot" data-hero-dot cx="805" cy="415" r="4" />
+            </svg>
+
+            <!-- 4 Radially Separating Blueprint Satellite Cards -->
+            <div class="hero-satellite sat-tl" id="satTL">
+              <span class="sat-ico" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                </svg>
+              </span>
+              <div><strong data-i18n="sat_tl_t">苹果 iCloud 跨端同步</strong><small data-i18n="sat_tl_s">8 套主题 ·
+                  布局偏好秒级漫游</small></div>
+            </div>
+            <div class="hero-satellite sat-tr" id="satTR">
+              <span class="sat-ico" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                </svg>
+              </span>
+              <div><strong data-i18n="sat_tr_t">双轨现金立减定价</strong><small data-i18n="sat_tr_s">$68.00 → 现金立减
+                  $65.96</small></div>
+            </div>
+            <div class="hero-satellite sat-bl" id="satBL">
+              <span class="sat-ico" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </span>
+              <div><strong data-i18n="sat_bl_t">断网离线收银保护</strong><small data-i18n="sat_bl_s">高峰断网 0 丢单 · 自动防重同步</small>
+              </div>
+            </div>
+            <div class="hero-satellite sat-br" id="satBR">
+              <span class="sat-ico" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </span>
+              <div><strong data-i18n="sat_br_t">PAX 刷卡直连 · 一键日结</strong><small data-i18n="sat_br_s">小票机与钱箱毫秒联动</small>
+              </div>
+            </div>
+
+            <!-- Centerpiece: REAL iPad Landscape 4-Column POS Screenshot -->
+            <div class="device-ipad-bezel" id="heroCenterDevice">
+              <img src="./assets/images/screen-ipad-pos.jpg" alt="iPad 商家门店端四栏专业收银真实界面" />
+              <span class="device-caption-badge" data-i18n="hero_cap_ipad">iPad 商家端 · 专业四栏双轨收银</span>
+            </div>
+
+            <div class="hero-mobile-phones-pair">
+              <!-- Left Floating Phone: REAL Staff App Ordering Screenshot -->
+              <div class="hero-float-phone hero-float-left" id="heroLeftFloat">
+                <img src="./assets/images/screen-staff-order.jpg" alt="员工技师端极速开单真实界面" />
+                <span class="device-caption-badge" data-i18n="hero_cap_staff">iPhone 员工技师端</span>
+              </div>
+
+              <!-- Right Floating Phone: REAL iPhone Store App Screenshot (Swaps to EN in EN mode) -->
+              <div class="hero-float-phone hero-float-right" id="heroRightFloat">
+                <img id="heroRightImg" src="./assets/images/screen-iphone-home-violet.jpg"
+                  alt="iPhone 商家门店端液态玻璃首页真实界面" />
+                <span class="device-caption-badge" data-i18n="hero_cap_phone">iPhone 商家掌上管店</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Animated Scroll Cue (Fades as user begins unfolding) -->
+        <div class="hero-scroll-cue" id="heroScrollCue">
+          <span class="cue-arrow">↓</span>
+          <span data-i18n="hero_scroll_cue">向下滚动 · 展开三端智联全景</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: CORE HIGHLIGHTS (#highlights) — 6-Tab Live Autoplay Showcase
+         ====================================================================== -->
+    <section id="highlights" class="section-band band-alt">
+      <div class="container">
+        <div class="section-header" data-scrub="rise">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hl_eyebrow">先刷重点 ·
+              HIGHLIGHTS</span></span>
+          <h2 class="section-title" data-i18n-html="hl_title">一眼看懂，<br />为什么现代沙龙都在升级使用。</h2>
+          <p class="section-subtitle" data-i18n="hl_sub">
+            摒弃传统美业软件的繁琐弹窗与卡顿体验，围绕前台收银、技师协作、苹果云同步与财务对账，打磨每一处真正省心增效的细节。
+          </p>
+        </div>
+
+        <div class="highlights-shell" id="highlightsModule" data-scrub="scale">
+          <div class="highlights-visual-stage">
+            <!-- Slide 0 -->
+            <div class="highlight-slide active" data-hl-slide="0">
+              <img src="./assets/images/salon-studio-counter.jpg" alt="高端美业沙龙前台收银实景" class="highlight-slide-bg"
+                loading="lazy" />
+              <div class="highlight-slide-scrim"></div>
+              <div class="highlight-slide-overlay">
+                <div class="highlight-kpi-pill" data-i18n="hl_s0_pill">⚡ 极速开单 · 双轨定价</div>
+                <h3 class="highlight-slide-title" data-i18n="hl_s0_title">刷卡价与现金立减价同屏展示，每年轻松省下高额手续费。</h3>
+                <p class="highlight-slide-desc" data-i18n="hl_s0_desc">每项服务自动清晰呈现刷卡价与现金立减价，结账支持现金、刷卡、储值、积分、礼品卡及多卡自由拆单。
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 1 -->
+            <div class="highlight-slide" data-hl-slide="1">
+              <div class="hl-showcase-backdrop hl-bg-emerald">
+                <div class="hl-real-device-frame">
+                  <img src="./assets/images/screen-ipad-settings.jpg" alt="iCloud 云端同步与主题设置真实界面" loading="lazy" />
+                </div>
+              </div>
+              <div class="highlight-slide-scrim"></div>
+              <div class="highlight-slide-overlay">
+                <div class="highlight-kpi-pill" data-i18n="hl_s1_pill">☁️ 苹果 iCloud 跨设备云同步</div>
+                <h3 class="highlight-slide-title" data-i18n="hl_s1_title">换一台 iPad 或 iPhone，登录即可秒级还原全店工作习惯。</h3>
+                <p class="highlight-slide-desc" data-i18n="hl_s1_desc">门店偏好、中英语言、深浅模式、8 款主题配色与下单分栏布局通过 iCloud
+                  自动云端漫游，零重复设置。</p>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="highlight-slide" data-hl-slide="2">
+              <div class="hl-showcase-backdrop hl-bg-violet">
+                <div class="hl-real-device-frame">
+                  <img src="./assets/images/screen-staff-orders.jpg" alt="技师端订单中心与协作加项真实界面" loading="lazy" />
+                </div>
+              </div>
+              <div class="highlight-slide-scrim"></div>
+              <div class="highlight-slide-overlay">
+                <div class="highlight-kpi-pill" data-i18n="hl_s2_pill">🤝 技师端独创多技师协作流</div>
+                <h3 class="highlight-slide-title" data-i18n="hl_s2_title">多位技师共同服务一位顾客？手机一键「批量协作加项」。</h3>
+                <p class="highlight-slide-desc" data-i18n="hl_s2_desc">
+                  技师在「全店共享」订单中一键追加个人负责的服务项目，业绩与提成即时自动拆分归属，告别前台手改单与算账纠纷。</p>
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="highlight-slide" data-hl-slide="3">
+              <img src="./assets/images/icloud-security-prism.jpg" alt="断网离线保护与云端数据安全" class="highlight-slide-bg"
+                loading="lazy" />
+              <div class="highlight-slide-scrim"></div>
+              <div class="highlight-slide-overlay">
+                <div class="highlight-kpi-pill" data-i18n="hl_s3_pill">🛡️ 断网弱网高可用保护</div>
+                <h3 class="highlight-slide-title" data-i18n="hl_s3_title">店内网络突发波动或断网？高峰期照常开单，一单不丢。</h3>
+                <p class="highlight-slide-desc" data-i18n="hl_s3_desc">无网环境自动切换本地离线安全暂存，恢复联网后后台智能补传并自动防重，确保营业连续性与账目绝对精准。
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="highlight-slide" data-hl-slide="4">
+              <img src="./assets/images/hardware-ecosystem.jpg" alt="刷卡机、热敏小票机与钱箱硬件生态" class="highlight-slide-bg"
+                loading="lazy" />
+              <div class="highlight-slide-scrim"></div>
+              <div class="highlight-slide-overlay">
+                <div class="highlight-kpi-pill" data-i18n="hl_s4_pill">🖨️ PAX 刷卡直连 · 无线打印与钱箱</div>
+                <h3 class="highlight-slide-title" data-i18n="hl_s4_title">金额直推刷卡机防输错，小票机与钱箱毫秒联动。</h3>
+                <p class="highlight-slide-desc" data-i18n="hl_s4_desc">无缝直连主流 PAX 刷卡终端，支持一键日结对账；无线直连主流 58/80mm
+                  热敏小票机、施工手牌打印与苹果隔空打印。</p>
+              </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="highlight-slide" data-hl-slide="5">
+              <div class="hl-showcase-backdrop hl-bg-indigo">
+                <div class="hl-real-device-frame">
+                  <img src="./assets/images/screen-iphone-checkout-dark.jpg" alt="深色模式收银结账真实界面" loading="lazy" />
+                </div>
+              </div>
+              <div class="highlight-slide-scrim"></div>
+              <div class="highlight-slide-overlay">
+                <div class="highlight-kpi-pill" data-i18n="hl_s5_pill">🔐 分级权限锁与财务防漏洞</div>
+                <h3 class="highlight-slide-title" data-i18n="hl_s5_title">前台收银丝滑顺手，敏感退款与后台设置层层守护。</h3>
+                <p class="highlight-slide-desc" data-i18n="hl_s5_desc">
+                  退款、撤销与大额折扣必须输入店长安全密码授权，后台配置采用独立管理员账号隔离，离开吧台一键锁屏防误触。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlights-controls">
+            <div class="highlight-tab-list" id="highlightTabs">
+              <button type="button" class="highlight-tab active" data-hl-idx="0">
+                <div class="highlight-tab-head"><span data-i18n="hl_t0_h">极速双轨开单与多元拆单</span><span
+                    class="highlight-tab-num">01</span></div>
+                <div class="highlight-tab-sub" data-i18n="hl_t0_s">刷卡价/现金立减价清晰对照，支持多卡拆分、储值积分与快捷小费。</div>
+                <div class="highlight-progress running"></div>
+              </button>
+              <button type="button" class="highlight-tab" data-hl-idx="1">
+                <div class="highlight-tab-head"><span data-i18n="hl_t1_h">苹果 iCloud 跨端无感同步</span><span
+                    class="highlight-tab-num">02</span></div>
+                <div class="highlight-tab-sub" data-i18n="hl_t1_s">iPhone 与 iPad 间的门店配置、语言、布局与主题色自动云端漫游。</div>
+                <div class="highlight-progress"></div>
+              </button>
+              <button type="button" class="highlight-tab" data-hl-idx="2">
+                <div class="highlight-tab-head"><span data-i18n="hl_t2_h">技师端「批量协作加项」</span><span
+                    class="highlight-tab-num">03</span></div>
+                <div class="highlight-tab-sub" data-i18n="hl_t2_s">多人共服一客一键认领追加，业绩提成与小费实时透明可见。</div>
+                <div class="highlight-progress"></div>
+              </button>
+              <button type="button" class="highlight-tab" data-hl-idx="3">
+                <div class="highlight-tab-head"><span data-i18n="hl_t3_h">断网离线收银与自动补传</span><span
+                    class="highlight-tab-num">04</span></div>
+                <div class="highlight-tab-sub" data-i18n="hl_t3_s">无网照常开单挂单，恢复联网自动安全同步，杜绝丢单漏账。</div>
+                <div class="highlight-progress"></div>
+              </button>
+              <button type="button" class="highlight-tab" data-hl-idx="4">
+                <div class="highlight-tab-head"><span data-i18n="hl_t4_h">PAX 刷卡直连与智能小票打印</span><span
+                    class="highlight-tab-num">05</span></div>
+                <div class="highlight-tab-sub" data-i18n="hl_t4_s">收银金额直推刷卡机、离线刷卡暂存、钱箱自动弹开与一键日结。</div>
+                <div class="highlight-progress"></div>
+              </button>
+              <button type="button" class="highlight-tab" data-hl-idx="5">
+                <div class="highlight-tab-head"><span data-i18n="hl_t5_h">店长密码授权与后台权限隔离</span><span
+                    class="highlight-tab-num">06</span></div>
+                <div class="highlight-tab-sub" data-i18n="hl_t5_s">金融级登录加密、高危退款二次授权与前台一键锁屏防误触。</div>
+                <div class="highlight-progress"></div>
+              </button>
+            </div>
+
+            <div class="highlights-footer-bar">
+              <span data-i18n="hl_hint">六大核心特性 · 真实门店实景</span>
+              <button type="button" class="play-pause-btn" id="hlPlayPause">
+                <span id="hlPlayIcon">⏸</span>
+                <span id="hlPlayLabel" data-i18n="hl_pause">暂停轮播</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: SALON THEMES (#themes)
+         Real Screenshot Fan Carousel + Concentric Water Ripple + 3D 4-Angle Rotation
+         ====================================================================== -->
+    <section id="themes" class="stride-section">
+      <div class="ripple-layer" id="rippleLayer" aria-hidden="true"></div>
+
+      <div class="container stride-inner">
+        <div class="stride-top-bar" data-scrub="rise">
+          <div>
+            <span class="eyebrow" style="background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);">
+              <span class="eyebrow-dot"></span>
+              <span data-i18n="th_eyebrow">门店美学 · 8 款精选主题与液态玻璃视效</span>
+            </span>
+            <h2 class="section-title" style="margin-bottom: 8px;" data-i18n="th_title">每家沙龙，都有自己的格调。</h2>
+            <p class="section-subtitle" style="max-width: 680px;" data-i18n="th_sub">
+              所有界面均取自真实客户端实拍，内置 8 款高定沙龙主题色板与深浅护眼外观，让收银系统成为门店格调的优雅延伸。
+            </p>
+          </div>
+
+          <div class="stride-theme-pills" id="strideSwatchBar" role="tablist" aria-label="Theme Selector"></div>
+        </div>
+
+        <div class="stride-stage" data-scrub="device3d">
+          <div class="stride-carousel-zone" id="strideSwipeZone">
+            <div class="float-chip float-chip-1" data-parallax-chip="-18">
+              <span class="chip-svg-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                </svg></span>
+              <div><span data-i18n="chip_1_t">iCloud 主题漫游</span><small data-i18n="chip_1_s">全店苹果设备秒级同步</small></div>
+            </div>
+            <div class="float-chip float-chip-2" data-parallax-chip="16">
+              <span class="chip-svg-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg></span>
+              <div><span data-i18n="chip_2_t">深浅模式随时间切换</span><small data-i18n="chip_2_s">日间清透 · 夜间护眼</small></div>
+            </div>
+            <div class="float-chip float-chip-3" data-parallax-chip="-14">
+              <span class="chip-svg-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg></span>
+              <div><span data-i18n="chip_3_t">液态玻璃与气泡动效</span><small data-i18n="chip_3_s">可按门店喜好自由开关</small></div>
+            </div>
+            <div class="float-chip float-chip-4" data-parallax-chip="20">
+              <span class="chip-svg-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg></span>
+              <div><span data-i18n="chip_4_t">中 / EN 即时双语</span><small data-i18n="chip_4_s">店长技师各选习惯语言</small></div>
+            </div>
+
+            <div class="fan-deck" id="fanDeck"></div>
+          </div>
+        </div>
+
+        <div class="stride-bottom-bar" data-scrub="rise">
+          <div class="stride-active-info">
+            <div class="stride-nav-arrows">
+              <button type="button" class="circle-arrow-btn" id="stridePrev" aria-label="Previous Theme">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button type="button" class="circle-arrow-btn" id="strideNext" aria-label="Next Theme">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+              <span style="font-size: 12.5px; font-weight: 700; color: var(--ink-secondary);" id="strideThemeCode">暮光鸢尾紫
+                · 经典主调</span>
+            </div>
+            <h3 class="stride-active-title" id="strideTitle">暮光鸢尾紫 · 轻奢质感沙龙</h3>
+            <p class="stride-active-desc" id="strideDesc"></p>
+          </div>
+
+          <div class="stride-big-counter tabular" id="strideCounter" aria-hidden="true">01</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: THREE-TERMINAL PREVIEWS (#terminals) — Authentic Real Screenshots
+         ====================================================================== -->
+    <section id="terminals" class="section-band band-white">
+      <div class="container">
+        <div class="section-header centered" data-scrub="rise">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="tm_eyebrow">三端实景 · THREE-TERMINAL
+              SYNERGY</span></span>
+          <h2 class="section-title" data-i18n-html="tm_title">三端各自极致，<br />合体更无懈可击。</h2>
+          <p class="section-subtitle" data-i18n="tm_sub">
+            店长用苹果手机与 iPad 全局掌店，技师用个人手机随时开单查提成，吧台用 PC 电脑大屏高效收银与对账——全场景真实截图所见即所得。
+          </p>
+        </div>
+
+        <div class="terminal-switcher-wrap" data-scrub="rise">
+          <div class="segmented-control" id="terminalSegBar" role="tablist" aria-label="Terminal Tabs">
+            <span class="seg-liquid-lens" id="segLiquidLens" aria-hidden="true"></span>
+            <button type="button" class="seg-btn active" data-term="store" role="tab" aria-selected="true">
+              <span data-i18n="tab_store">iPhone / iPad 商家门店端</span>
+              <span class="seg-badge" data-i18n="badge_store">店长与吧台</span>
+            </button>
+            <button type="button" class="seg-btn" data-term="staff" role="tab" aria-selected="false">
+              <span data-i18n="tab_staff">iPhone 员工技师端</span>
+              <span class="seg-badge" data-i18n="badge_staff">技师人手一端</span>
+            </button>
+            <button type="button" class="seg-btn" data-term="pc" role="tab" aria-selected="false">
+              <span data-i18n="tab_pc">PC 电脑收银端</span>
+              <span class="seg-badge" data-i18n="badge_pc">前台大屏中枢</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL 1: Merchant Store App (Real iPad & iPhone Screenshots) -->
+        <div class="terminal-panel active" id="term-store">
+          <div class="terminal-copy-col" data-scrub="left">
+            <div class="terminal-tag" data-i18n="store_tag">iPhone 掌上管店 · iPad 专业四栏收银 · 深度贴合苹果生态</div>
+            <h3 class="terminal-heading" data-i18n-html="store_h">一台 iPad 就是完整吧台，<br />出门用 iPhone 也能实时掌控全店。</h3>
+            <p class="terminal-lead" data-i18n="store_lead">
+              自动适配 iPhone 单手极速操作与 iPad 宽屏四栏收银。从前台下单、预约排班、会员资产与礼卡发售，到离线暂存队列与多门店切换，全链路装进口袋。
+            </p>
+
+            <div class="hairline-feature-list" data-store-rows>
+              <button type="button" class="hairline-row active" data-store-view="0">
+                <div>
+                  <strong data-i18n="st_f1_t">iPad 专业四栏收银 &amp; 双轨卡现定价</strong>
+                  <span data-i18n="st_f1_d">技师、分类、服务项目与当前账单四栏同屏，点击即加购，刷卡价与现金立减价清晰并列。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </button>
+              <button type="button" class="hairline-row" data-store-view="1">
+                <div>
+                  <strong data-i18n="st_f2_t">门店经营大盘 &amp; 多分店一键切换</strong>
+                  <span data-i18n="st_f2_d">实时汇总实收金额、账单总额、钱箱现金、提成小费、充值与税收，老板随时切店巡检。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </button>
+              <button type="button" class="hairline-row" data-store-view="2">
+                <div>
+                  <strong data-i18n="st_f3_t">iPhone 掌上下单 &amp; 深浅双色快捷结账</strong>
+                  <span data-i18n="st_f3_d">支持顶部先选技师与双层悬浮购物车，结账一键选卡/现金/积分/礼品卡及固定或比例小费。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </button>
+              <button type="button" class="hairline-row" data-store-view="3">
+                <div>
+                  <strong data-i18n="st_f4_t">多种下单布局 &amp; iCloud 跨设备云同步</strong>
+                  <span data-i18n="st_f4_d">手机 3 套布局 + iPad 四栏/三栏抽屉任选，搭配 8 色主题、小票机与离线队列一屏管理。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="device-stage-card" data-scrub="device3d">
+            <div class="subscreen-tabs" id="storeSubTabs">
+              <button type="button" class="subscreen-pill active" data-store-view="0" data-i18n="st_tab_0">iPad
+                四栏收银</button>
+              <button type="button" class="subscreen-pill" data-store-view="1" data-i18n="st_tab_1">iPad 经营首页</button>
+              <button type="button" class="subscreen-pill" data-store-view="2" data-i18n="st_tab_2">iPhone
+                开单与结账</button>
+              <button type="button" class="subscreen-pill" data-store-view="3" data-i18n="st_tab_3">布局与 iCloud
+                设置</button>
+            </div>
+            <div class="real-screen-viewer" id="storeScreenViewer"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: Staff App (Real iPhone Staff Screenshots) -->
+        <div class="terminal-panel" id="term-staff">
+          <div class="terminal-copy-col">
+            <div class="terminal-tag" data-i18n="staff_tag">人手一端 · 技师专属移动生产力工作台</div>
+            <h3 class="terminal-heading" data-i18n-html="staff_h">技师专注做服务，<br />开单、协作与查提成 3 秒搞定。</h3>
+            <p class="terminal-lead" data-i18n="staff_lead">
+              专为美甲师、美睫师与发型师打造。登录自动绑定个人身份杜绝错单，随时查看个人业绩钱包、实收小费、每日预约日程与全店共享工单。
+            </p>
+
+            <div class="hairline-feature-list" data-staff-rows>
+              <button type="button" class="hairline-row active" data-staff-view="0">
+                <div>
+                  <strong data-i18n="sf_f1_t">极速开单 · 默认绑定当前技师</strong>
+                  <span data-i18n="sf_f1_d">左侧大类纵向导航搭配悬浮购物车，支持散客与会员秒速检索绑定，开单流畅不误事。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </button>
+              <button type="button" class="hairline-row" data-staff-view="1">
+                <div>
+                  <strong data-i18n="sf_f2_t">「我的在服」+「全店共享」与批量协作加项</strong>
+                  <span data-i18n="sf_f2_d">清晰区分个人工单与全店共享挂单，协助同事服务时一键批量追加服务，自动计入个人提成。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </button>
+              <button type="button" class="hairline-row" data-staff-view="2">
+                <div>
+                  <strong data-i18n="sf_f3_t">实时业绩提成钱包 &amp; 个人预约日程</strong>
+                  <span data-i18n="sf_f3_d">今日/昨日/本周/本月及自定义区间实时统计个人业绩、预计提成、实收小费与服务客数。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </button>
+              <button type="button" class="hairline-row" data-staff-view="3">
+                <div>
+                  <strong data-i18n="sf_f4_t">无线打印小票 &amp; 美甲技师施工手牌单</strong>
+                  <span data-i18n="sf_f4_d">手机直连店内局域网热敏打印机，结账自动出票，并支持一键测试打印施工手牌单。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="device-stage-card">
+            <div class="subscreen-tabs" id="staffSubTabs">
+              <button type="button" class="subscreen-pill active" data-staff-view="0" data-i18n="sf_tab_0">极速开单 &amp;
+                个人中心</button>
+              <button type="button" class="subscreen-pill" data-staff-view="1" data-i18n="sf_tab_1">订单中心 &amp;
+                协作加项</button>
+              <button type="button" class="subscreen-pill" data-staff-view="2" data-i18n="sf_tab_2">业绩钱包 &amp;
+                预约日程</button>
+              <button type="button" class="subscreen-pill" data-staff-view="3" data-i18n="sf_tab_3">打印机与手牌设置</button>
+            </div>
+            <div class="real-screen-viewer" id="staffScreenViewer"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: PC Counter POS (User Image 1 Real PC Screenshot) -->
+        <div class="terminal-panel" id="term-pc">
+          <div class="terminal-copy-col">
+            <div class="terminal-tag" data-i18n="pc_tag">PC 浏览器 / 桌面客户端 · 吧台大屏全触控</div>
+            <h3 class="terminal-heading" data-i18n-html="pc_h">前台大屏收银与财务驾驶舱，<br />一屏洞察全店经营脉搏。</h3>
+            <p class="terminal-lead" data-i18n="pc_lead">
+              无需复杂安装，打开网页或桌面端登录即可全速营业。左侧六大清晰模块完整涵盖点单、账单、15 分钟排班预约、会员礼品卡、对账报表与管理员安全中心。
+            </p>
+
+            <div class="hairline-feature-list">
+              <div class="hairline-row active">
+                <div>
+                  <strong data-i18n="pc_f1_t">三栏极速点单 · 刷卡价与现金立减自动换算</strong>
+                  <span data-i18n="pc_f1_d">分类色块一目了然，会员余额与积分抵扣实时显示，右侧账单一键直达 PAX 刷卡或现金收款。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </div>
+              <div class="hairline-row">
+                <div>
+                  <strong data-i18n="pc_f2_t">15 分钟多技师预约网格 &amp; 账单全景检索</strong>
+                  <span data-i18n="pc_f2_d">按技师列与 15 分钟时间格直观排班，空闲时段一键点击即可新增预约并同步至技师手机。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </div>
+              <div class="hairline-row">
+                <div>
+                  <strong data-i18n="pc_f3_t">技师业绩、刷卡/现金小费与一键结现对账</strong>
+                  <span data-i18n="pc_f3_d">自动区分刷卡小费与现金小费，对接 PAX 终端日结批次报表，打烊核账几分钟轻松完成。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </div>
+              <div class="hairline-row">
+                <div>
+                  <strong data-i18n="pc_f4_t">独立管理员后台隔离 &amp; 一键收银锁屏</strong>
+                  <span data-i18n="pc_f4_d">收银员日常操作与系统敏感配置完全隔离，前台暂时离开一键锁屏，保护门店核心数据。</span>
+                </div>
+                <span class="hairline-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-stage-card">
+            <div class="subscreen-tabs">
+              <span class="subscreen-pill active" data-i18n="pc_tab_0">PC 电脑收银端 · 真实界面预览</span>
+              <a href="https://www.pos-salon.com/login" target="_blank" rel="noopener" class="subscreen-pill"
+                data-i18n="pc_tab_login">前往 pos-salon.com 登录 →</a>
+            </div>
+            <div class="real-screen-viewer">
+              <div class="real-pc-frame">
+                <div class="pc-chrome-bar">
+                  <span class="pc-dot r"></span>
+                  <span class="pc-dot y"></span>
+                  <span class="pc-dot g"></span>
+                  <div class="pc-url-bar">www.pos-salon.com</div>
+                </div>
+                <img src="./assets/images/screen-pc-order.jpg" alt="PC 电脑收银端真实点单与双轨定价界面" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4.5: GOOGLE MAPS ONLINE BOOKING & H5 SYNC (#booking)
+         ====================================================================== -->
+    <section id="booking" class="section-band band-alt">
+      <div class="container">
+        <div class="section-header centered" data-scrub="rise">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="bk_eyebrow">在线预约管理 · GOOGLE MAPS &amp;
+              H5 BOOKING</span></span>
+          <h2 class="section-title" data-i18n-html="bk_title">Google Maps 搜店即约，<br />一键同步到店内。</h2>
+          <p class="section-subtitle" data-i18n="bk_sub">
+            将商家端客户预约流程封装为免下载 H5 预约页，深度对接 Google Maps 门店主页。顾客 30 秒自助选服务、选技师、选时段，提交瞬间实时同步至吧台 PC 网格、iPad 看板与技师手机日程。
+          </p>
+        </div>
+
+        <div class="booking-stage-grid">
+          <!-- Left: Google Maps Storefront + Live In-Store Sync Card -->
+          <div class="gmaps-card-wrap" data-scrub="left">
+            <div class="gmaps-phone-card">
+              <div class="gmaps-topbar">
+                <div class="gmaps-search-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2.4">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="20" y1="20" x2="16.65" y2="16.65" />
+                  </svg>
+                  <span data-i18n="gm_search">Lumina Nail &amp; Spa · 附近美甲</span>
+                </div>
+                <span class="gmaps-badge">Google Maps</span>
+              </div>
+
+              <!-- Crisp Vector Google Maps Canvas -->
+              <div class="gmaps-map-canvas">
+                <svg class="gmaps-map-svg" viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true">
+                  <rect width="560" height="220" fill="#EDF2ED" />
+                  <!-- Park & Water -->
+                  <rect x="20" y="16" width="155" height="92" rx="14" fill="#CBEAC9" />
+                  <rect x="392" y="128" width="142" height="74" rx="12" fill="#D5EFD4" />
+                  <path d="M 440 -10 Q 490 60 570 86 L 570 -10 Z" fill="#C9E3FB" />
+                  <!-- City Blocks -->
+                  <rect x="202" y="24" width="104" height="58" rx="8" fill="#E3E7E3" />
+                  <rect x="328" y="24" width="90" height="58" rx="8" fill="#E3E7E3" />
+                  <rect x="202" y="106" width="158" height="74" rx="8" fill="#E3E7E3" />
+                  <rect x="24" y="128" width="148" height="64" rx="8" fill="#E3E7E3" />
+                  <!-- Roads -->
+                  <path d="M 0 94 L 560 94" stroke="#FFFFFF" stroke-width="12" />
+                  <path d="M 188 0 L 188 220" stroke="#FFFFFF" stroke-width="11" />
+                  <path d="M 374 0 L 374 220" stroke="#FFFFFF" stroke-width="10" />
+                  <path d="M 0 198 L 560 198" stroke="#FFFFFF" stroke-width="9" />
+                  <!-- Highway Highlight -->
+                  <path d="M 0 94 L 560 94" stroke="#FDE293" stroke-width="4" opacity="0.8" />
+                  <text x="206" y="98" fill="#70757A" font-size="9" font-weight="700"
+                    font-family="-apple-system, sans-serif">5TH AVE</text>
+                  <text x="34" y="64" fill="#3B7A4A" font-size="10" font-weight="700"
+                    font-family="-apple-system, sans-serif">Bryant Park</text>
+                </svg>
+
+                <div class="gmaps-pin-floating">
+                  <div class="gmaps-pin-label">Lumina Nail &amp; Spa · 4.9★</div>
+                  <div class="gmaps-pin-drop"></div>
+                </div>
+              </div>
+
+              <div class="gmaps-sheet">
+                <div class="gmaps-place-head">
+                  <div class="gmaps-place-name">Lumina Nail &amp; Spa</div>
+                  <span
+                    style="padding:3px 9px;border-radius:99px;background:var(--emerald-soft);color:#157750;font-size:11px;font-weight:700;"
+                    data-i18n="gm_open">营业中</span>
+                </div>
+                <div class="gmaps-rating-row">
+                  <strong style="color:var(--ink);">4.9</strong>
+                  <span class="gmaps-stars">★★★★★</span>
+                  <span data-i18n="gm_reviews">(328 条真实好评)</span>
+                </div>
+                <div class="gmaps-meta">
+                  <span class="gmaps-meta-row">
+                    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span data-i18n="gm_addr">888 Fifth Ave, Suite 608, New York · (888) 666-8888</span>
+                  </span>
+                  <span class="gmaps-meta-row">
+                    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span data-i18n="gm_hours">今日 09:30 – 20:00 · 支持 Google Maps 一键在线预约</span>
+                  </span>
+                </div>
+                <div class="gmaps-actions-row">
+                  <button type="button" class="gmaps-book-btn" id="gmapsJumpBtn">
+                    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="3" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                      <path d="M9 16l2 2 4-4" />
+                    </svg>
+                    <span data-i18n="gm_book_btn">在线预约</span>
+                  </button>
+                  <span class="gmaps-chip-btn">
+                    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                    </svg>
+                    <span data-i18n="gm_dir">导航</span>
+                  </span>
+                  <span class="gmaps-chip-btn">
+                    <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span data-i18n="gm_call">致电</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Refined Friendly In-Store Sync Information Block -->
+            <div class="booking-sync-card" id="bookingSyncCard">
+              <div class="sync-card-head">
+                <span class="sync-head-title">
+                  <span class="pulse-dot"></span>
+                  <span data-i18n="sync_title">预约信息一键同步店内三端</span>
+                </span>
+                <span class="sync-status-pill" id="syncStatusTag" data-i18n="sync_ready">在线预约 · 实时直连</span>
+              </div>
+              <div class="sync-targets-row">
+                <div class="sync-target-pill">
+                  <span class="sync-pill-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2" />
+                      <line x1="8" y1="21" x2="16" y2="21" />
+                      <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg></span>
+                  <strong data-i18n="sync_t1">PC 15分钟网格</strong>
+                  <span data-i18n="sync_s1">实时锁位防撞单</span>
+                </div>
+                <div class="sync-target-pill">
+                  <span class="sync-pill-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="2" width="16" height="20" rx="2" />
+                      <line x1="12" y1="18" x2="12.01" y2="18" />
+                    </svg></span>
+                  <strong data-i18n="sync_t2">iPad 商家看板</strong>
+                  <span data-i18n="sync_s2">到店一键转开单</span>
+                </div>
+                <div class="sync-target-pill">
+                  <span class="sync-pill-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="2" width="14" height="20" rx="2" />
+                      <line x1="12" y1="18" x2="12.01" y2="18" />
+                    </svg></span>
+                  <strong data-i18n="sync_t3">技师手机日程</strong>
+                  <span data-i18n="sync_s3">即时提醒不漏客</span>
+                </div>
+              </div>
+              <div class="sync-live-msg" id="syncLiveMsg">
+                <span class="sync-msg-ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                  </svg>
+                </span>
+                <div class="sync-msg-body">
+                  <strong data-i18n="sync_tip_title">在线预约 · 实时同步</strong>
+                  <p data-i18n="sync_default_msg">预约提交后自动锁定店内 15 分钟排班空档，PC 收银台、iPad 看板与技师手机日程毫秒级同步更新，杜绝撞单与漏单。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Authentic Store CustomerBooking UI Packaged as Interactive Mobile H5 Legend -->
+          <div data-scrub="device3d">
+            <div class="h5-booking-bezel" id="h5BookingDevice">
+              <div class="h5-booking-screen">
+                <!-- Mobile Safari H5 Address Bar -->
+                <div class="h5-safari-bar">
+                  <div class="h5-island"></div>
+                  <div class="h5-url-pill">
+                    <span class="h5-url-lock">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                      </svg>
+                      book.pos-salon.com/lumina
+                    </span>
+                    <span style="color:var(--accent-deep);" data-i18n="h5_badge">H5 在线预约</span>
+                  </div>
+                </div>
+
+                <!-- Store Header (Mirrors CustomerBookingViewController) -->
+                <div class="h5-hero-strip">
+                  <div>
+                    <strong>Lumina Nail &amp; Spa</strong>
+                    <small>888 Fifth Ave · (888) 666-8888</small>
+                  </div>
+                  <span class="h5-g-verified" data-i18n="h5_g_tag">Google Maps 直通</span>
+                </div>
+
+                <!-- Interactive Booking Form Body -->
+                <div class="h5-booking-body">
+                  <!-- Step 1: Services -->
+                  <div>
+                    <div class="h5-block-label">
+                      <b data-i18n="h5_sec_srv">选择服务项目</b>
+                      <span data-i18n="h5_sec_srv_s">实时同步店内菜单</span>
+                    </div>
+                    <div class="h5-srv-list" id="h5ServiceList">
+                      <button type="button" class="h5-srv-opt active" data-bk-srv="0" data-price="68">
+                        <div>
+                          <strong data-i18n="h5_srv0_t">法式极光猫眼甲</strong>
+                          <small data-i18n="h5_srv0_d">精致美甲 · 60 分钟</small>
+                        </div>
+                        <span class="h5-srv-price tabular">$68</span>
+                      </button>
+                      <button type="button" class="h5-srv-opt" data-bk-srv="1" data-price="118">
+                        <div>
+                          <strong data-i18n="h5_srv1_t">日式山茶花美睫</strong>
+                          <small data-i18n="h5_srv1_d">轻氧美睫 · 75 分钟</small>
+                        </div>
+                        <span class="h5-srv-price tabular">$118</span>
+                      </button>
+                      <button type="button" class="h5-srv-opt" data-bk-srv="2" data-price="138">
+                        <div>
+                          <strong data-i18n="h5_srv2_t">手足焕亮双享套餐</strong>
+                          <small data-i18n="h5_srv2_d">SPA 尊享 · 90 分钟</small>
+                        </div>
+                        <span class="h5-srv-price tabular">$138</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Step 2: Date Strip -->
+                  <div>
+                    <div class="h5-block-label">
+                      <b data-i18n="h5_sec_date">选择预约日期</b>
+                      <span data-i18n="h5_sec_date_s">同步店内空档</span>
+                    </div>
+                    <div class="h5-date-row" id="h5DateRow">
+                      <button type="button" class="h5-date-btn active" data-bk-date="12/03"><small
+                          data-i18n="h5_d0">今天</small>12/03</button>
+                      <button type="button" class="h5-date-btn" data-bk-date="12/04"><small
+                          data-i18n="h5_d1">周五</small>12/04</button>
+                      <button type="button" class="h5-date-btn" data-bk-date="12/05"><small
+                          data-i18n="h5_d2">周六</small>12/05</button>
+                      <button type="button" class="h5-date-btn" data-bk-date="12/06"><small
+                          data-i18n="h5_d3">周日</small>12/06</button>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: Time Slots -->
+                  <div>
+                    <div class="h5-block-label">
+                      <b data-i18n="h5_sec_time">选择时段</b>
+                      <span data-i18n="h5_sec_time_s">已约时段自动置灰防撞单</span>
+                    </div>
+                    <div class="h5-time-grid" id="h5TimeGrid">
+                      <button type="button" class="h5-time-btn" data-bk-time="10:30">10:30</button>
+                      <button type="button" class="h5-time-btn full" disabled data-i18n="h5_full">11:00 已满</button>
+                      <button type="button" class="h5-time-btn active" data-bk-time="14:00">14:00</button>
+                      <button type="button" class="h5-time-btn" data-bk-time="15:30">15:30</button>
+                      <button type="button" class="h5-time-btn" data-bk-time="16:30">16:30</button>
+                      <button type="button" class="h5-time-btn" data-bk-time="17:30">17:30</button>
+                    </div>
+                  </div>
+
+                  <!-- Step 4: Technician Row -->
+                  <div>
+                    <div class="h5-block-label">
+                      <b data-i18n="h5_sec_tech">指定服务技师</b>
+                      <span data-i18n="h5_sec_tech_s">查看星级与资历</span>
+                    </div>
+                    <div class="h5-tech-row" id="h5TechRow">
+                      <button type="button" class="h5-tech-btn active" data-bk-tech="Chloe">
+                        <span class="h5-tech-avatar"
+                          style="background:linear-gradient(135deg,#8A7AE0,#5846AC);">C</span>
+                        <strong>Chloe</strong>
+                        <small data-i18n="h5_t0">4.9★ · 6年</small>
+                      </button>
+                      <button type="button" class="h5-tech-btn" data-bk-tech="Mia">
+                        <span class="h5-tech-avatar"
+                          style="background:linear-gradient(135deg,#EA6A9C,#C43D74);">M</span>
+                        <strong>Mia</strong>
+                        <small data-i18n="h5_t1">4.8★ · 5年</small>
+                      </button>
+                      <button type="button" class="h5-tech-btn" data-bk-tech="Lucas">
+                        <span class="h5-tech-avatar"
+                          style="background:linear-gradient(135deg,#27A876,#167953);">L</span>
+                        <strong>Lucas</strong>
+                        <small data-i18n="h5_t2">4.9★ · 4年</small>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Bar -->
+                <div class="h5-bottom-bar">
+                  <div>
+                    <div style="font-size:10px;color:var(--ink-muted);" data-i18n="h5_est">预计服务金额</div>
+                    <div class="h5-bottom-price tabular" id="h5PriceVal">$68.00</div>
+                  </div>
+                  <button type="button" class="h5-confirm-btn" id="h5ConfirmBtn" data-i18n="h5_confirm">立即预约 ·
+                    同步到店</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Key Capabilities Strip -->
+        <div class="booking-pillars" data-scrub-stagger>
+          <div class="booking-pillar-card">
+            <span class="booking-pillar-num">01</span>
+            <h3 data-i18n="bkp_1_t">Google Maps 搜店即约</h3>
+            <p data-i18n="bkp_1_d">顾客在 Google Maps 搜索附近美甲/美睫沙龙即可点击「在线预约」，将高意向地图流量直接转化为到店客源。</p>
+          </div>
+          <div class="booking-pillar-card">
+            <span class="booking-pillar-num">02</span>
+            <h3 data-i18n="bkp_2_t">免下载 H5 极速自助预约</h3>
+            <p data-i18n="bkp_2_d">Google Maps、Instagram、短信或门店二维码一键打开 H5 预约页，30 秒完成选项目、选技师与选时段。</p>
+          </div>
+          <div class="booking-pillar-card">
+            <span class="booking-pillar-num">03</span>
+            <h3 data-i18n="bkp_3_t">一键同步店内 · 零撞单</h3>
+            <p data-i18n="bkp_3_d">线上预约与门店 15 分钟排班网格共享实时库存，已占时段自动锁位，前台告别手抄记录与撞单尴尬。</p>
+          </div>
+          <div class="booking-pillar-card">
+            <span class="booking-pillar-num">04</span>
+            <h3 data-i18n="bkp_4_t">自动提醒 &amp; 到店一键开单</h3>
+            <p data-i18n="bkp_4_d">自动发送预约确认与到店提醒大幅降低爽约率，顾客到店前台一键转成收银工单，流畅衔接结账积分。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: SECURITY & iCLOUD (#security) — Expanding Obsidian Curtain
+         ====================================================================== -->
+    <div class="security-outer-wrap">
+      <section id="security" class="security-expand-shell band-dark security-section" data-dark-nav data-scrub-expand>
+        <div class="blueprint-grid-overlay" aria-hidden="true"></div>
+
+        <div class="container" style="position: relative; z-index: 2;">
+          <div class="section-header" data-scrub="rise">
+            <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="sec_eyebrow">云端与安全 · CLOUD &amp;
+                SECURITY</span></span>
+            <h2 class="section-title" data-i18n-html="sec_title">iCloud 原生云同步，<br />以金融级安全守护每一笔账目。</h2>
+            <p class="section-subtitle" data-i18n="sec_sub">
+              美业收银最担心什么？高峰断网丢单、换设备重配费时、员工误触或越权退款。我们从底层架构出发，为您构筑四重安心防护。
+            </p>
+          </div>
+
+          <div class="security-status-bar" data-scrub="rise">
+            <span class="sec-hud-brand">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span data-i18n="sec_hud_title">全链路门店安全守护体系</span>
+            </span>
+            <div class="hud-metrics">
+              <span class="hud-metric-item"><span class="pulse-dot"></span><span data-i18n="sec_hud_1">iCloud
+                  云端同步：实时就绪</span></span>
+              <span class="hud-metric-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg><span data-i18n="sec_hud_2">银行级加密传输</span></span>
+              <span class="hud-metric-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg><span data-i18n="sec_hud_3">离线防重防丢保护</span></span>
+              <span class="hud-metric-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg><span data-i18n="sec_hud_4">稳定可用率 99.98%</span></span>
+            </div>
+          </div>
+
+          <div class="security-layout">
+            <div class="security-visual-frame" data-scrub="curtain">
+              <img src="./assets/images/icloud-security-prism.jpg" alt="iCloud 云端同步与安全护盾视觉"
+                class="security-prism-img curtain-media" loading="lazy" />
+
+              <button type="button" class="sec-callout sec-callout-1 active" data-sec-pin="0">
+                <span class="pulse-dot"></span>
+                <span data-i18n="sec_pin_0">01 · iCloud 配置云漫游</span>
+              </button>
+              <button type="button" class="sec-callout sec-callout-2" data-sec-pin="1">
+                <span style="color:#C7BEFF;">●</span>
+                <span data-i18n="sec_pin_1">02 · 断网离线安全暂存</span>
+              </button>
+              <button type="button" class="sec-callout sec-callout-3" data-sec-pin="2">
+                <span style="color:#6CF0B8;">●</span>
+                <span data-i18n="sec_pin_2">03 · 店长密码二次授权</span>
+              </button>
+              <button type="button" class="sec-callout sec-callout-4" data-sec-pin="3">
+                <span style="color:#FFE082;">●</span>
+                <span data-i18n="sec_pin_3">04 · 多重云端数据备份</span>
+              </button>
+            </div>
+
+            <div class="security-layers-list" id="securityLayers" data-scrub-stagger>
+              <button type="button" class="sec-layer-card active" data-sec-idx="0">
+                <div class="sec-layer-head">
+                  <div class="sec-layer-title" data-i18n="sec_l0_t">01 · 苹果 iCloud 跨设备云端同步</div>
+                  <span class="sec-layer-badge" data-i18n="sec_l0_b">自动漫游</span>
+                </div>
+                <p class="sec-layer-desc" data-i18n="sec_l0_d">
+                  深度融合苹果 iCloud 云服务。您的门店选择、中英语言、深浅外观、8 大主题配色、手机/平板下单布局与窗口尺寸在多台苹果设备间自动同步，新机登录秒级还原工作习惯。
+                </p>
+              </button>
+
+              <button type="button" class="sec-layer-card" data-sec-idx="1">
+                <div class="sec-layer-head">
+                  <div class="sec-layer-title" data-i18n="sec_l1_t">02 · 断网离线收银队列与智能防重</div>
+                  <span class="sec-layer-badge" data-i18n="sec_l1_b">高峰 0 丢单</span>
+                </div>
+                <p class="sec-layer-desc" data-i18n="sec_l1_d">
+                  店内网络突发中断或信号不稳时，收银台自动平滑切入本地加密暂存模式；每笔订单拥有独立防重校验凭证，联网后后台自动批量补传云端，绝不丢单、绝不重复扣款。
+                </p>
+              </button>
+
+              <button type="button" class="sec-layer-card" data-sec-idx="2">
+                <div class="sec-layer-head">
+                  <div class="sec-layer-title" data-i18n="sec_l2_t">03 · 金融级加密 + 店长高危操作二次授权</div>
+                  <span class="sec-layer-badge" data-i18n="sec_l2_b">分级风控</span>
+                </div>
+                <p class="sec-layer-desc" data-i18n="sec_l2_d">
+                  账户登录与交易全程高强度加密；整单退款、撤销订单、大额折扣及提成调整强制弹出店长安全密码校验；系统设置需独立管理员登录，前台离开可一键锁屏防误触。
+                </p>
+              </button>
+
+              <button type="button" class="sec-layer-card" data-sec-idx="3">
+                <div class="sec-layer-head">
+                  <div class="sec-layer-title" data-i18n="sec_l3_t">04 · 轻量极速原生体验 + 多重云端冗余</div>
+                  <span class="sec-layer-badge" data-i18n="sec_l3_b">永不丢失</span>
+                </div>
+                <p class="sec-layer-desc" data-i18n="sec_l3_d">
+                  专为苹果设备精研打磨，无臃肿插件拖累，长期高强度收银依旧丝滑稳定；门店营收账单与会员资产云端多重实时备份，换机不丢账、经营更安心。
+                </p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 6: EDITORIAL BENTO MATRIX (#features)
+         ====================================================================== -->
+    <section id="features" class="section-band band-paper">
+      <div class="container">
+        <div class="section-header" data-scrub="rise">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="ft_eyebrow">全能业务矩阵 · ALL-IN-ONE
+              CAPABILITIES</span></span>
+          <h2 class="section-title" data-i18n="ft_title">覆盖美业经营全链路，把复杂留给系统。</h2>
+          <p class="section-subtitle" data-i18n="ft_sub">
+            从顾客预约进店、多技师协同服务、双轨收银结账，到会员储值、礼品卡发售与打烊财务报表，每一环都经由真实美业门店场景打磨。
+          </p>
+        </div>
+
+        <div class="bento-grid" data-scrub-stagger>
+          <article class="bento-card span-7">
+            <div>
+              <div class="bento-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                </svg>
+              </div>
+              <h3 class="bento-title" data-i18n="ft_1_t">双轨定价与全渠道组合收银</h3>
+              <p class="bento-desc" data-i18n="ft_1_d">
+                内置刷卡标准价与现金立减价自动换算。结账支持现金、刷卡、现金+刷卡、2–3 张信用卡自由拆单、会员储值、积分抵现、礼品卡核销与免税标记。
+              </p>
+            </div>
+            <div class="bento-mini-ui">
+              <div class="dual-price-demo">
+                <div class="dp-box">
+                  <small data-i18n="dp_card_l">刷卡标准价 · Card Price</small>
+                  <strong class="tabular">$88.00</strong>
+                  <small style="margin-top:4px;" data-i18n="dp_card_s">支持 2–3 卡自由拆单</small>
+                </div>
+                <div class="dp-box highlight">
+                  <small data-i18n="dp_cash_l">现金立减价 · Cash Discount</small>
+                  <strong class="tabular">$85.36</strong>
+                  <small style="margin-top:4px;color:#167953;" data-i18n="dp_cash_s">自动换算 · 降低刷卡成本</small>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <div class="bento-icon-wrap emerald">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h3 class="bento-title" data-i18n="ft_2_t">会员资产、礼品卡与客情回访</h3>
+              <p class="bento-desc" data-i18n="ft_2_d">
+                手机号/姓名秒速检索会员，储值余额、消费积分抵现、次卡/季卡套餐、实体与电子礼品卡发售核销及到期回访计划一站打通。
+              </p>
+            </div>
+            <div class="bento-mini-ui">
+              <div class="feature-pill-cloud">
+                <span class="feature-chip" data-i18n="chip_crm_1">储值余额账户</span>
+                <span class="feature-chip" data-i18n="chip_crm_2">实体 + 电子礼卡</span>
+                <span class="feature-chip" data-i18n="chip_crm_3">套餐次卡扣次</span>
+                <span class="feature-chip" data-i18n="chip_crm_4">专属技师绑定</span>
+                <span class="feature-chip" data-i18n="chip_crm_5">客情满意度回访</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <div class="bento-icon-wrap amber">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3 class="bento-title" data-i18n="ft_3_t">15 分钟预约看板与考勤打卡</h3>
+              <p class="bento-desc" data-i18n="ft_3_d">
+                按日期与技师直观呈现全天忙闲时段，散客与预约客秒级转单，同步覆盖员工每周打卡工时登记与薪资估算。
+              </p>
+            </div>
+            <div class="feature-pill-cloud">
+              <span class="feature-chip" data-i18n="chip_bk_1">15 分钟精细网格</span>
+              <span class="feature-chip" data-i18n="chip_bk_2">预约提醒通知</span>
+              <span class="feature-chip" data-i18n="chip_bk_3">工时考勤统计</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <div class="bento-icon-wrap sakura">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </div>
+              <h3 class="bento-title" data-i18n="ft_4_t">技师提成核算与可视化报表</h3>
+              <p class="bento-desc" data-i18n="ft_4_d">
+                自动分离刷卡小费、现金小费与净现金实收，支持一键结现对账、热门服务排行、技师人效分析与任意日期区间查询。
+              </p>
+            </div>
+            <div class="feature-pill-cloud">
+              <span class="feature-chip" data-i18n="chip_rp_1">多维经营图表</span>
+              <span class="feature-chip" data-i18n="chip_rp_2">一键结现对账</span>
+              <span class="feature-chip" data-i18n="chip_rp_3">业绩提成排行</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-4">
+            <div>
+              <div class="bento-icon-wrap">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </div>
+              <h3 class="bento-title" data-i18n="ft_5_t">中英双语 &amp; 多门店连锁管理</h3>
+              <p class="bento-desc" data-i18n="ft_5_d">
+                全系三端深度支持简体中文与英文实时切换，兼顾华人店主与外籍员工习惯；连锁品牌支持一个管理账号秒切多家分店。
+              </p>
+            </div>
+            <div class="feature-pill-cloud">
+              <span class="feature-chip" data-i18n="chip_ch_1">全界面中英双语</span>
+              <span class="feature-chip" data-i18n="chip_ch_2">门店公告下发</span>
+              <span class="feature-chip" data-i18n="chip_ch_3">多分店秒切巡检</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: HARDWARE ECOSYSTEM (#hardware)
+         ====================================================================== -->
+    <section id="hardware" class="section-band band-white">
+      <div class="container">
+        <div class="section-header" data-scrub="rise">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hw_eyebrow">硬件直连生态 · PLUG-AND-PLAY
+              HARDWARE</span></span>
+          <h2 class="section-title" data-i18n="hw_title">不绑死天价专用机，主流硬件即插即用。</h2>
+          <p class="section-subtitle" data-i18n="hw_sub">
+            兼容您现有的 iPad、iPhone、PC 电脑与主流商用外设，无需高价更换专用设备，接电联网即可开单打印。
+          </p>
+        </div>
+
+        <div class="hardware-showcase">
+          <div class="hardware-photo-card" data-scrub="curtain">
+            <img src="./assets/images/hardware-ecosystem.jpg" alt="刷卡机、热敏打印机、钱箱与礼品卡硬件生态" class="curtain-media"
+              loading="lazy" />
+            <button type="button" class="hw-pin hw-pin-1 active" data-hw="0" aria-label="1">1</button>
+            <button type="button" class="hw-pin hw-pin-2" data-hw="1" aria-label="2">2</button>
+            <button type="button" class="hw-pin hw-pin-3" data-hw="2" aria-label="3">3</button>
+            <button type="button" class="hw-pin hw-pin-4" data-hw="3" aria-label="4">4</button>
+          </div>
+
+          <div class="hw-spec-list" id="hwSpecList" data-scrub-stagger>
+            <div class="hw-spec-card active" data-hw="0">
+              <strong><span data-i18n="hw_0_t">01 · PAX 刷卡终端深度直连</span><span
+                  style="font-size:11px;color:var(--accent-deep);" data-i18n="hw_0_b">刷卡 / 闪付</span></strong>
+              <p data-i18n="hw_0_d">结账金额自动推送至刷卡机，杜绝手动输错金额；支持刷卡小费自动回写、离线刷卡暂存及一键日结对账。</p>
+            </div>
+            <div class="hw-spec-card" data-hw="1">
+              <strong><span data-i18n="hw_1_t">02 · 局域网无线热敏小票打印</span><span
+                  style="font-size:11px;color:var(--accent-deep);" data-i18n="hw_1_b">58 / 80mm</span></strong>
+              <p data-i18n="hw_1_d">兼容主流 58mm 与 80mm 商用热敏小票机；客用小票、技师施工手牌与交接班报表一键直出，并支持苹果隔空无线打印兜底。</p>
+            </div>
+            <div class="hw-spec-card" data-hw="2">
+              <strong><span data-i18n="hw_2_t">03 · 现金结账自动钱箱联动</span><span
+                  style="font-size:11px;color:var(--accent-deep);" data-i18n="hw_2_b">安全防漏</span></strong>
+              <p data-i18n="hw_2_d">收银完成现金支付时自动触发弹开钱箱，非现金或未授权状态保持闭合锁定，有效规范前台现金管理。</p>
+            </div>
+            <div class="hw-spec-card" data-hw="3">
+              <strong><span data-i18n="hw_3_t">04 · 实体 + 电子礼品卡与会员卡</span><span
+                  style="font-size:11px;color:var(--accent-deep);" data-i18n="hw_3_b">礼卡 / VIP</span></strong>
+              <p data-i18n="hw_3_d">支持门店定制实体礼品卡号绑定与手机号秒查核销，实时打印余额凭条，加速节假日预售现金流回笼。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8: EFFICIENCY COMPARATOR & EDITIONS (#compare)
+         ====================================================================== -->
+    <section id="compare" class="section-band band-alt">
+      <div class="container">
+        <div class="section-header centered" data-scrub="rise">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="cmp_eyebrow">效率对比 · COMPARE &amp;
+              SCALE</span></span>
+          <h2 class="section-title" data-i18n="cmp_title">选个现有方式，比比看效率跃升。</h2>
+          <p class="section-subtitle" data-i18n="cmp_sub">
+            切换您门店当前正在使用的管理方式，直观对比升级至 Beauty Salon POS 后的关键运营指标提升。
+          </p>
+        </div>
+
+        <div class="compare-box" data-scrub="scale">
+          <div class="compare-controls">
+            <div>
+              <strong style="font-size: 18px; display: block;" data-i18n="cmp_box_t">门店升级效能对比</strong>
+              <span style="font-size: 13.5px; color: var(--ink-secondary);"
+                data-i18n="cmp_box_s">基于三端协同工作流与双轨定价模型测算</span>
+            </div>
+            <div class="compare-select-wrap">
+              <span id="compareSelectLabel" style="font-size: 14px; font-weight: 600; color: var(--ink-secondary);"
+                data-i18n="cmp_label">对比对象：</span>
+              <div class="custom-select" id="compareCustomSelect" data-value="paper">
+                <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false"
+                  aria-labelledby="compareSelectLabel">
+                  <span class="cs-value" data-i18n="cmp_opt_paper">传统纸质工单 / 手写记账</span>
+                  <svg class="cs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+                <ul class="cs-menu" role="listbox">
+                  <li><button type="button" class="cs-option selected" role="option" aria-selected="true"
+                      data-val="paper"><span data-i18n="cmp_opt_paper">传统纸质工单 / 手写记账</span><svg class="cs-check"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg></button></li>
+                  <li><button type="button" class="cs-option" role="option" aria-selected="false"
+                      data-val="legacy"><span data-i18n="cmp_opt_legacy">老旧单机收银软件</span><svg class="cs-check"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg></button></li>
+                  <li><button type="button" class="cs-option" role="option" aria-selected="false"
+                      data-val="closed"><span data-i18n="cmp_opt_closed">高月租封闭绑硬件 POS</span><svg class="cs-check"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg></button></li>
+                  <li><button type="button" class="cs-option" role="option" aria-selected="false" data-val="chain"><span
+                        data-i18n="cmp_opt_chain">多门店人工微信汇总对账</span><svg class="cs-check" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg></button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-kpis" id="compareKpis" data-scrub-stagger>
+            <div class="compare-kpi-card">
+              <div class="compare-kpi-value tabular" data-cmp="0">3.4×</div>
+              <div class="compare-kpi-label" data-cmp-label="0">高峰期开单结账提速</div>
+              <div class="compare-kpi-note" data-cmp-note="0">技师手机预开单 + 前台刷卡一键收款</div>
+            </div>
+            <div class="compare-kpi-card">
+              <div class="compare-kpi-value tabular" data-cmp="1">-88%</div>
+              <div class="compare-kpi-label" data-cmp-label="1">每日打烊对账耗时</div>
+              <div class="compare-kpi-note" data-cmp-note="1">提成、刷卡小费与现金净额自动生成</div>
+            </div>
+            <div class="compare-kpi-card">
+              <div class="compare-kpi-value tabular" data-cmp="2">100%</div>
+              <div class="compare-kpi-label" data-cmp-label="2">断网营业连续性</div>
+              <div class="compare-kpi-note" data-cmp-note="2">离线安全暂存防重，联网自动补传</div>
+            </div>
+            <div class="compare-kpi-card">
+              <div class="compare-kpi-value tabular" data-cmp="3">10 min</div>
+              <div class="compare-kpi-label" data-cmp-label="3">新员工上手培训</div>
+              <div class="compare-kpi-note" data-cmp-note="3">中英双语清晰卡片，零基础即学即会</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="edition-grid" data-scrub-stagger>
+          <div class="edition-card">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 12px;" data-i18n="ed_1_tag">精品单店版 · Essential</div>
+              <h3 style="font-size: 23px; font-weight: 800; margin-bottom: 8px;" data-i18n="ed_1_t">适合 1–6 位技师独立沙龙</h3>
+              <p style="font-size: 14px; color: var(--ink-secondary); margin-bottom: 20px;" data-i18n="ed_1_d">
+                轻装上阵，一台 iPad + 技师手机即刻开启零纸化收银与精准提成核算。
+              </p>
+              <ul class="edition-list">
+                <li data-i18n="ed_1_l1">iPhone / iPad 商家门店端完整收银</li>
+                <li data-i18n="ed_1_l2">员工技师端不限工单实时同步</li>
+                <li data-i18n="ed_1_l3">苹果 iCloud 配置漫游 &amp; 8 款门店主题</li>
+                <li data-i18n="ed_1_l4">双轨现金立减定价 &amp; 热敏机无线打印</li>
+                <li data-i18n="ed_1_l5">断网离线收银防丢保护</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-ghost" style="width: 100%;" data-i18n="ed_1_cta">咨询单店开通方案</a>
+          </div>
+
+          <div class="edition-card featured">
+            <span class="edition-ribbon" data-i18n="ed_2_ribbon">最受欢迎 · 成长旗舰</span>
+            <div>
+              <div class="eyebrow" style="margin-bottom: 12px;" data-i18n="ed_2_tag">全端旗舰版 · Pro Salon</div>
+              <h3 style="font-size: 23px; font-weight: 800; margin-bottom: 8px;" data-i18n="ed_2_t">适合高客流美甲美睫与 SPA 门店
+              </h3>
+              <p style="font-size: 14px; color: var(--ink-secondary); margin-bottom: 20px;" data-i18n="ed_2_d">
+                PC 吧台大屏 + iPad + 技师手机全链路联动，打通 PAX 刷卡直连与完整会员增长体系。
+              </p>
+              <ul class="edition-list">
+                <li data-i18n="ed_2_l1">包含单店版全部功能 + PC 电脑收银端</li>
+                <li data-i18n="ed_2_l2">PAX 刷卡终端直连与一键日结对账</li>
+                <li data-i18n="ed_2_l3">多技师「批量协作加项」与一键结现</li>
+                <li data-i18n="ed_2_l4">会员储值、积分抵现、次卡与实体/电子礼卡</li>
+                <li data-i18n="ed_2_l5">15 分钟多技师预约看板与客情回访提醒</li>
+                <li data-i18n="ed_2_l6">店长安全密码二次授权 &amp; 管理员权限隔离</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-accent" style="width: 100%;" data-i18n="ed_2_cta">预约旗舰版 1 对 1 演示</a>
+          </div>
+
+          <div class="edition-card">
+            <div>
+              <div class="eyebrow" style="margin-bottom: 12px;" data-i18n="ed_3_tag">连锁集团版 · Multi-Store</div>
+              <h3 style="font-size: 23px; font-weight: 800; margin-bottom: 8px;" data-i18n="ed_3_t">适合 2 家以上连锁美业品牌</h3>
+              <p style="font-size: 14px; color: var(--ink-secondary); margin-bottom: 20px;" data-i18n="ed_3_d">
+                总部统一标准化定价与权限管控，老板手机一键切换巡检各分店实时业绩。
+              </p>
+              <ul class="edition-list">
+                <li data-i18n="ed_3_l1">包含旗舰版全部功能</li>
+                <li data-i18n="ed_3_l2">多门店数据隔离与店长/老板一键切店</li>
+                <li data-i18n="ed_3_l3">跨店经营报表汇总与技师人效横向对比</li>
+                <li data-i18n="ed_3_l4">统一公告下发、营销活动配置与专属服务</li>
+                <li data-i18n="ed_3_l5">旧系统会员与服务菜单迁移协助</li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-ghost" style="width: 100%;" data-i18n="ed_3_cta">获取连锁定制报价</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 9: FAQ ACCORDION (#faq)
+         ====================================================================== -->
+    <section id="faq" class="section-band band-white">
+      <div class="container">
+        <div class="faq-header-row" data-scrub="rise">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="faq_eyebrow">FAQ ·
+                有问，就有答</span></span>
+            <h2 class="section-title" style="margin-bottom: 0;" data-i18n="faq_title">上线前，店主最关心的 7 个问题。</h2>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="faqToggleAll" data-i18n="faq_expand_all">全部展开</button>
+        </div>
+
+        <div class="faq-list" id="faqList" data-scrub="rise">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span data-i18n="faq_q1">店内高峰期突然断网或 Wi-Fi 波动，会影响前台收银和开单吗？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p data-i18n="faq_a1">完全不影响。商家门店端内置离线智能暂存保护，检测到断网后自动切换为本地安全挂单模式；网络恢复后后台自动批量同步至云端并自动防重。搭配 PAX
+                  刷卡机的离线暂存功能，刷卡与现金收银都能保持 100% 顺畅不中断。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq_q2">苹果 iCloud 云端同步具体会同步哪些内容？换设备麻烦吗？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p data-i18n="faq_a2">营业订单、会员资产与财务报表全部实时加密保存在高可用云端；同时，您的当前门店偏好、中英语言、深浅外观、8 款主题配色、手机/iPad 下单布局与弹窗尺寸也会通过苹果
+                  iCloud 自动跨设备同步。新购或更换设备登录即秒级还原，零手动重配。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq_q3">员工用自己的手机登录员工技师端，会不会看到全店总营收或篡改账单？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p data-i18n="faq_a3">
+                  不会。系统内置严格的角色权限隔离：员工技师端只能查看个人业绩钱包、个人预计提成、个人小费及个人预约日程；订单中心仅开放当前服务中的工单供协作加项，无法查看全店财务或改动已结账单。退款、撤销与后台配置必须经店长安全密码或独立管理员授权。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq_q4">系统支持北美美甲店常用的现金立减双轨定价和小费分项核算吗？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p data-i18n="faq_a4">
+                  全面支持。每个服务项目卡片都能同时清晰呈现刷卡价与现金立减价，帮门店合规降低刷卡手续费成本。结账支持预设比例或固定金额小费、多张银行卡拆单，并在报表中自动区分「刷卡小费」与「现金小费」，支持一键为技师结现对账。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq_q5">需要花大价钱重买专用收银机吗？支持哪些小票打印机和刷卡机？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p data-i18n="faq_a5">完全不需要被天价专用机绑架。您可以直接使用手头的 iPad、iPhone 或 PC 电脑。刷卡端深度兼容主流 PAX 刷卡机直连；小票机兼容主流 58mm 与
+                  80mm 局域网无线热敏打印机并联动钱箱，现场没有小票机时还可直接调用苹果隔空无线打印。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq_q6">店里既有中文员工也有英文母语技师，系统语言可以分别设置吗？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p data-i18n="faq_a6">可以。三端全面支持简体中文与英文即时切换：PC 吧台端采用中英清晰标注，苹果手机与 iPad
+                  端支持按每台设备独立选择中文或英文界面，同一家店内不同语言背景的员工可以毫无障碍地协同开单与结账。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="faq_q7">想立即体验 PC 收银台，或者请顾问协助迁移旧门店服务菜单怎么操作？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="faq-body-inner">
+                <p data-i18n="faq_a7">已开通账号的商家可直接点击右上角「收银台登录」进入 pos-salon.com/login；新门店只需在下方预约表留下沙龙名称与联系方式，我们的专属顾问将在 1
+                  个工作日内为您安排 1 对 1 实景演示，并免费协助导入现有服务菜单与会员资料。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 10: CONTACT CTA (#contact)
+         ====================================================================== -->
+    <section id="contact" class="section-band band-alt">
+      <div class="container">
+        <div class="cta-card" data-scrub="scale">
+          <div>
+            <span class="eyebrow"
+              style="background: rgba(255,255,255,0.12); color: #C7BEFF; border: 1px solid rgba(255,255,255,0.16);">
+              <span class="eyebrow-dot"></span>
+              <span data-i18n="cta_eyebrow">立即启程 · GET STARTED</span>
+            </span>
+            <h2 class="section-title" style="color: #FFFFFF; font-size: clamp(28px, 3.8vw, 44px);"
+              data-i18n-html="cta_title">
+              让收银安静隐身，<br />把时间还给美与服务。
+            </h2>
+            <p style="color: rgba(247,248,250,0.75); font-size: 15.5px; line-height: 1.7; margin-bottom: 26px;"
+              data-i18n="cta_sub">
+              无论您是刚启幕的精品美甲工作室，还是拥有数十位技师的连锁美业品牌，预约一场 15 分钟实景演示，亲眼见证 iCloud 云同步、离线防丢保护与三端协同如何重塑门店效率。
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="https://www.pos-salon.com/login" target="_blank" rel="noopener" class="btn btn-outline-light"
+                data-i18n="cta_login">
+                已有账号 · 进入 PC 收银台 →
+              </a>
+              <button type="button" class="btn btn-outline-light" id="openDownloadModal2" data-i18n="cta_download">
+                获取三端客户端
+              </button>
+            </div>
+          </div>
+
+          <form class="demo-form" id="demoForm" novalidate>
+            <div style="font-size: 17px; font-weight: 700; margin-bottom: 2px;" data-i18n="form_title">预约免费 1 对 1 系统演示
+            </div>
+            <div style="font-size: 12.5px; color: rgba(255,255,255,0.62); margin-bottom: 4px;" data-i18n="form_sub">
+              提交后将为您准备专属沙龙演示环境及硬件适配清单</div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="fName" data-i18n="form_name_l">您的称呼 *</label>
+                <input id="fName" class="field-input" type="text" placeholder="例如：Sophia / 陈店长"
+                  data-i18n-placeholder="form_name_p" required />
+              </div>
+              <div class="field-group">
+                <label for="fPhone" data-i18n="form_phone_l">联系电话 *</label>
+                <input id="fPhone" class="field-input" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14"
+                  placeholder="(888) 666-8888" data-i18n-placeholder="form_phone_p" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="fSalon" data-i18n="form_salon_l">沙龙名称</label>
+                <input id="fSalon" class="field-input" type="text" placeholder="例如：Lumina Nail Spa"
+                  data-i18n-placeholder="form_salon_p" />
+              </div>
+              <div class="field-group">
+                <label id="fScaleLabel" data-i18n="form_scale_l">门店规模</label>
+                <div class="custom-select cs-block cs-dark" id="scaleCustomSelect" data-value="6-15">
+                  <button type="button" class="cs-trigger" aria-haspopup="listbox" aria-expanded="false"
+                    aria-labelledby="fScaleLabel">
+                    <span class="cs-value" data-i18n="form_s2">高客流单店（6–15 名技师）</span>
+                    <svg class="cs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <ul class="cs-menu" role="listbox">
+                    <li><button type="button" class="cs-option" role="option" aria-selected="false" data-val="1-5"><span
+                          data-i18n="form_s1">单店（1–5 名技师）</span><svg class="cs-check" viewBox="0 0 24 24" fill="none"
+                          stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg></button></li>
+                    <li><button type="button" class="cs-option selected" role="option" aria-selected="true"
+                        data-val="6-15"><span data-i18n="form_s2">高客流单店（6–15 名技师）</span><svg class="cs-check"
+                          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg></button></li>
+                    <li><button type="button" class="cs-option" role="option" aria-selected="false"
+                        data-val="15+"><span data-i18n="form_s3">大型旗舰店（15 名以上技师）</span><svg class="cs-check"
+                          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg></button></li>
+                    <li><button type="button" class="cs-option" role="option" aria-selected="false"
+                        data-val="multi"><span data-i18n="form_s4">连锁品牌（2 家及以上门店）</span><svg class="cs-check"
+                          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg></button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="fNote" data-i18n="form_note_l">关注需求（选填）</label>
+              <input id="fNote" class="field-input" type="text" placeholder="例如：PAX 刷卡直连、双轨定价、旧会员迁移、多店报表"
+                data-i18n-placeholder="form_note_p" />
+            </div>
+
+            <button type="submit" class="btn btn-accent" id="demoFormSubmitBtn" style="width: 100%; margin-top: 4px;" data-i18n="form_submit">
+              立即预约演示 &amp; 获取体验指南
+            </button>
+            <div class="form-feedback" id="formFeedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- High-Contrast Obsidian Editorial Footer -->
+  <footer class="site-footer" data-dark-nav>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="#overview" style="margin-bottom: 16px;">
+            <img src="./assets/images/logo-b.svg" alt="Beauty Salon POS Logo B" class="brand-icon" width="36"
+              height="36" />
+            <span class="brand-meta">
+              <span class="brand-name" style="color:#FFFFFF;font-size:16px;">Beauty Salon POS</span>
+              <span class="brand-domain" style="color:rgba(255,255,255,0.58);">www.pos-salon.com</span>
+            </span>
+          </a>
+          <p style="font-size: 13.5px; color: rgba(255,255,255,0.58); line-height: 1.7; max-width: 340px; margin-bottom: 18px;"
+            data-i18n="ft_about">
+            面向现代美甲、美睫、美发与 SPA 沙龙的三端智联收银平台。深度融合苹果 iCloud 云端同步、断网离线收银保护、双轨现金立减与 PAX 刷卡直连。
+          </p>
+          <a href="#contact" class="btn btn-sm btn-outline-light" data-i18n="ft_contact_btn">联系部署顾问</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ft_col1">产品矩阵</h4>
+          <ul class="footer-links">
+            <li><a href="#terminals" data-i18n="ft_c1_1">iPhone / iPad 商家门店端</a></li>
+            <li><a href="#terminals" data-i18n="ft_c1_2">iPhone 员工技师端</a></li>
+            <li><a href="#terminals" data-i18n="ft_c1_3">PC 电脑收银端</a></li>
+            <li><a href="#themes" data-i18n="ft_c1_4">8 款门店主题美学</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ft_col2">核心能力</h4>
+          <ul class="footer-links">
+            <li><a href="#highlights" data-i18n="ft_c2_1">双轨现金立减定价</a></li>
+            <li><a href="#booking" data-i18n="ft_c2_booking">Google Maps 在线预约</a></li>
+            <li><a href="#security" data-i18n="ft_c2_2">苹果 iCloud 云端同步</a></li>
+            <li><a href="#security" data-i18n="ft_c2_3">断网离线收银保护</a></li>
+            <li><a href="#features" data-i18n="ft_c2_4">会员管理与礼品卡</a></li>
+            <li><a href="#hardware" data-i18n="ft_c2_5">PAX 刷卡 &amp; 无线打印</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="ft_col3">快速入口</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.pos-salon.com/login" target="_blank" rel="noopener" data-i18n="ft_c3_1">商户 PC
+                收银台登录</a></li>
+            <li><a href="#compare" data-i18n="ft_c3_2">门店效率跃升对比</a></li>
+            <li><a href="#faq" data-i18n="ft_c3_3">常见问题解答</a></li>
+            <li><a href="#contact" data-i18n="ft_c3_4">预约 1 对 1 产品演示</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Beauty Salon POS (pos-salon.com). All rights reserved.</span>
+        <span data-i18n="ft_compat">支持语言：简体中文 / English · 兼容 iPhone / iPad / Mac / Windows</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Online Booking Modal (Opened from Google Maps / H5 Preview CTA) -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal-sheet booking-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="booking-modal-head">
+        <div>
+          <span class="booking-modal-kicker" data-i18n="bkm_kicker">Google Maps · H5 在线预约体验</span>
+          <h3 id="bookingModalTitle" class="booking-modal-title" data-i18n="bkm_title">填写预约信息 · 一键同步店内</h3>
+          <p class="booking-modal-sub" data-i18n="bkm_sub">Lumina Nail &amp; Spa · 888 Fifth Ave, Suite 608 · (888)
+            666-8888</p>
+        </div>
+        <button type="button" class="circle-arrow-btn" id="closeBookingModal" aria-label="关闭预约弹窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Selected Summary Preview Strip -->
+      <div class="bkm-summary-bar" id="bkmSummaryBar">
+        <div class="bkm-sum-item">
+          <small data-i18n="bkm_lbl_srv">已选服务</small>
+          <strong id="bkmSumSrv">法式极光猫眼甲 ($68)</strong>
+        </div>
+        <div class="bkm-sum-item">
+          <small data-i18n="bkm_lbl_time">预约时间</small>
+          <strong id="bkmSumTime">12/03 · 14:00</strong>
+        </div>
+        <div class="bkm-sum-item">
+          <small data-i18n="bkm_lbl_tech">服务技师</small>
+          <strong id="bkmSumTech">Chloe</strong>
+        </div>
+      </div>
+
+      <form class="bkm-form" id="bookingModalForm" novalidate>
+        <div class="bkm-grid-2">
+          <div class="bkm-field">
+            <label for="bkmName" data-i18n="bkm_name_l">顾客称呼 *</label>
+            <input id="bkmName" class="bkm-input" type="text" placeholder="例如：Olivia / 林女士"
+              data-i18n-placeholder="bkm_name_p" required />
+          </div>
+          <div class="bkm-field">
+            <label for="bkmPhone" data-i18n="bkm_phone_l">手机号码（接收提醒）*</label>
+            <input id="bkmPhone" class="bkm-input" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14"
+              placeholder="(888) 666-8888" data-i18n-placeholder="bkm_phone_p" required />
+          </div>
+        </div>
+
+        <div class="bkm-field">
+          <label for="bkmNote" data-i18n="bkm_note_l">美甲款式或到店备注（选填）</label>
+          <input id="bkmNote" class="bkm-input" type="text" placeholder="例如：需要卸旧甲、偏好自然裸粉色"
+            data-i18n-placeholder="bkm_note_p" />
+        </div>
+
+        <div class="bkm-friendly-notice">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span data-i18n="bkm_notice">温馨提示：此处为系统功能互动演示，提交后将模拟实时同步到店内三端看板，不会产生真实扣费。</span>
+        </div>
+
+        <div class="bkm-feedback" id="bkmFeedback" role="status"></div>
+
+        <div class="bkm-actions">
+          <button type="button" class="btn btn-sm btn-ghost" id="cancelBookingModal"
+            data-i18n="bkm_cancel">返回修改选项</button>
+          <button type="submit" class="btn btn-sm btn-primary" id="submitBookingModal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span id="submitBookingModalLabel" data-i18n="bkm_submit">确认预约 · 同步到店内</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Client Download Modal -->
+  <div class="modal-backdrop" id="downloadModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <h3 id="downloadModalTitle" style="font-size:22px;font-weight:800;letter-spacing:-0.02em;"
+            data-i18n="mod_title">获取 Beauty Salon POS 三端客户端</h3>
+          <p style="font-size:13.5px;color:var(--ink-secondary);margin-top:4px;" data-i18n="mod_sub">同一门店账号体系，数据毫秒级实时互通
+          </p>
+        </div>
+        <button type="button" class="circle-arrow-btn" id="closeDownloadModal" aria-label="关闭弹窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-apps-grid">
+        <div class="modal-app-tile">
+          <img src="./assets/images/bsp-app-icon.png" alt="商家门店端" width="52" height="52" style="border-radius:13px;" />
+          <strong style="font-size:14.5px;" data-i18n="mod_c1_t">商家门店端</strong>
+          <span style="font-size:11.5px;color:var(--ink-muted);" data-i18n="mod_c1_s">iPhone &amp; iPad 通用</span>
+          <a href="#contact" class="btn btn-sm btn-accent" style="width:100%;" data-close-modal
+            data-i18n="mod_c1_b">获取安装包 / 预约</a>
+        </div>
+        <div class="modal-app-tile">
+          <img src="./assets/images/bsp-app-icon.png" alt="员工技师端" width="52" height="52" style="border-radius:13px;" />
+          <strong style="font-size:14.5px;" data-i18n="mod_c2_t">员工技师端</strong>
+          <span style="font-size:11.5px;color:var(--ink-muted);" data-i18n="mod_c2_s">技师专属移动工作台</span>
+          <a href="#contact" class="btn btn-sm btn-ghost" style="width:100%;" data-close-modal
+            data-i18n="mod_c2_b">获取安装包 / 预约</a>
+        </div>
+        <div class="modal-app-tile">
+          <img src="./assets/images/bsp-app-icon.png" alt="PC 电脑收银端" width="52" height="52"
+            style="border-radius:13px;" />
+          <strong style="font-size:14.5px;" data-i18n="mod_c3_t">PC 电脑收银端</strong>
+          <span style="font-size:11.5px;color:var(--ink-muted);" data-i18n="mod_c3_s">免安装 · 浏览器/桌面直达</span>
+          <a href="https://www.pos-salon.com/login" target="_blank" rel="noopener" class="btn btn-sm btn-primary"
+            style="width:100%;" data-i18n="mod_c3_b">立即登录 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile H5 Sticky Bottom Conversion Bar -->
+  <div class="mobile-sticky-bar" aria-label="Mobile Quick Actions">
+    <a href="https://www.pos-salon.com/login" target="_blank" rel="noopener" class="btn btn-sm btn-ghost"
+      data-i18n="mob_login">PC 收银台登录</a>
+    <a href="#contact" class="btn btn-sm btn-accent" data-i18n="mob_demo">预约 1 对 1 演示</a>
+  </div>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+
+</html>

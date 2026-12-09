@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bspBGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A7AE0"/>
+      <stop offset="55%" stop-color="#6F5EC4"/>
+      <stop offset="100%" stop-color="#5846AC"/>
+    </linearGradient>
+    <linearGradient id="bspBShine" x1="12" y1="6" x2="46" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bspBGrad)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.5"/>
+  <path d="M18 4H46C53.732 4 60 10.268 60 18V26C48 31 32 34 4 28V18C4 10.268 10.268 4 18 4Z" fill="url(#bspBShine)"/>
+  <text x="32" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'New York', 'Times New Roman', serif" font-size="38" font-weight="700">B</text>
+</svg>
