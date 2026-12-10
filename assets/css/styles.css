@@ -1626,7 +1626,7 @@ html[lang="zh-CN"] .hero-sub {
 .stride-section {
   position: relative;
   padding: 112px 0 100px;
-  overflow: hidden;
+  overflow: clip;
   transition: background 0.85s var(--ease-apple);
   background: var(--stride-bg, linear-gradient(145deg, #F3F0FF 0%, #E7E1FC 52%, #FAF8FF 100%));
 }
@@ -4146,11 +4146,14 @@ html[lang="zh-CN"] .hero-sub {
 
   .stride-section { padding: 76px 0 72px; }
   .stride-theme-pills {
+    position: relative;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 6px;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     scrollbar-width: none;
   }
   .stride-theme-pills::-webkit-scrollbar { display: none; }

@@ -1453,8 +1453,12 @@
         const active = i === activeThemeIdx;
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", String(active));
-        if (active && window.innerWidth <= 768) {
-          b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        if (active && window.innerWidth <= 768 && withRipple) {
+          const targetLeft = b.offsetLeft - (strideSwatchBar.clientWidth - b.offsetWidth) / 2;
+          strideSwatchBar.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: "smooth"
+          });
         }
       });
     }
