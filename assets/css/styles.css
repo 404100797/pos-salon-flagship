@@ -4150,7 +4150,8 @@ html[lang="zh-CN"] .hero-sub {
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
+    padding: 8px 4px 18px;
+    margin: -8px 0 -12px;
     width: 100%;
     max-width: 100%;
     min-width: 0;
